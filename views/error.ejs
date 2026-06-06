@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validation Errors | Hope & Life</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+      </div>
+      <span class="logo-text">HopeLife Portal</span>
+    </div>
+    <nav class="nav-links">
+      <a href="/">Request Blood</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="result-card error-card">
+      <div class="status-icon-container">
+        <div class="status-icon error-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+      </div>
+
+      <h2>Request Validation Failed</h2>
+      <p class="result-desc">The request could not be processed due to the following server-side validation errors. Please review and correct them.</p>
+
+      <div class="error-list-container">
+        <ul class="error-list">
+          <% if (locals.errors && errors.length > 0) { %>
+            <% errors.forEach(function(err) { %>
+              <li><%= err %></li>
+            <% }); %>
+          <% } else { %>
+            <li>An unknown validation error occurred.</li>
+          <% } %>
+        </ul>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <button onclick="window.history.back();" class="btn-secondary">
+          <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24">
+            <path d="M19 11H7.83l4.88-4.88c.39-.39.39-1.03 0-1.42a.996.996 0 0 0-1.41 0l-6.59 6.59c-.39.39-.39 1.02 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.83 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" />
+          </svg>
+          Go Back & Edit Form
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
